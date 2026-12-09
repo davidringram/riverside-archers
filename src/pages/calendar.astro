@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import UpcomingEvents from '../components/UpcomingEvents.astro';
+---
+
+<BaseLayout
+  title="Member Calendar & Upcoming Shoots | Riverside Archers"
+  description="Full schedule of Riverside Archers 3D shoots, monthly club meetings, tournaments, and member work parties."
+>
+  <!-- Member Calendar Header -->
+  <section class="bg-forest text-white py-14 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-bold uppercase tracking-widest text-ochre-bright">Member Hub · Schedule</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Upcoming Shoots, Meetings &amp; Work Parties
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/85 max-w-2xl">
+        Filter by event type below. Check-in times and shotgun starts are strict—plan to arrive at least 30 minutes early to park, sign in, and warm up.
+      </p>
+    </div>
+  </section>
+
+  <!-- Full Filterable Event Board -->
+  <UpcomingEvents
+    showFilter={true}
+    heading="2026 Club Schedule"
+    subheading="Select a category to filter 3D shoots, tournaments, monthly meetings, or member work-hour days."
+  />
+</BaseLayout>

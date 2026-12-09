@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Locations from '../components/Locations.astro';
+
+const photos = [
+  {
+    src: '/images/range/one.jpg',
+    alt: 'Uphill 3D elk target positioned along a brushed canyon trail at Riverside Archers',
+    caption: 'Canyon Elevation 3D Station',
+  },
+  {
+    src: '/images/range/two.jpg',
+    alt: 'Archers tuning compound and traditional bows at the sight-in and warmup bales',
+    caption: 'Sight-In & Broadhead Warmup Area',
+  },
+  {
+    src: '/images/range/three.jpg',
+    alt: 'Natural dirt walking trail winding through Southern California foothills between field targets',
+    caption: 'Foothill Walking Course',
+  },
+  {
+    src: '/images/range/four.jpg',
+    alt: 'Club members and tournament archers gathered at check-in during the Annual Spring 3D Classic',
+    caption: 'Annual 3D Club Shoot',
+  },
+];
+
+const rangeSpecs = [
+  {
+    title: 'Walking 3D & Field Course',
+    detail:
+      'Natural foothill terrain featuring uphill, downhill, and brush-framed shooting lanes. Expect real elevation, uneven footing, and realistic hunting yardages.',
+  },
+  {
+    title: 'Sight-In & Broadhead Area',
+    detail:
+      'Dedicated warmup bales for verifying pin gaps before hitting the trail, plus designated broadhead-safe sand/foam pits for pre-season hunting tune-ups.',
+  },
+  {
+    title: 'Range & Equipment Rules',
+    detail:
+      'Field points only on standard 3D and field targets. Broadheads strictly in designated pits. Bring sturdy boots, water, and pack out all trash.',
+  },
+];
+---
+
+<BaseLayout
+  title="The Range: Walking 3D Course, Photos & Map | Riverside Archers"
+  description="Explore Riverside Archers' private hunting-focused outdoor walking archery range in Riverside/Corona, CA. View course photos, rules, and map directions."
+>
+  <!-- Page Header & Range Description -->
+  <section class="bg-forest text-white py-16 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-ochre-bright">The Range · Private Facility</p>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+          One of SoCal’s Premiere Hunting-Focused Walking Ranges.
+        </h1>
+        <p class="mt-4 text-lg text-white/85 leading-relaxed">
+          This is not a flat, stand-and-shoot Olympic range. Our private foothill course puts you on dirt trails with 3D targets, steep angles, and skilled field shots built to mirror real backcountry conditions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Breakdown & Rules -->
+  <section class="py-16 bg-stone border-b border-charcoal/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {rangeSpecs.map((spec) => (
+          <div class="bg-white rounded-xl p-7 border border-charcoal/10 shadow-sm">
+            <h2 class="text-xl font-extrabold text-forest">{spec.title}</h2>
+            <p class="mt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              {spec.detail}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Photo Gallery Section -->
+  <section id="photos" class="py-20 bg-offwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-widest text-ochre-dark">On the Course</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-charcoal">
+            Inside the Walking Range
+          </h2>
+        </div>
+        <a
+          href="/club#rates"
+          class="text-sm font-bold text-forest hover:text-ochre-dark transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest rounded"
+        >
+          See Membership Rates →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {photos.map((photo) => (
+          <figure class="bg-white rounded-xl overflow-hidden border border-charcoal/10 shadow-sm">
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              class="w-full aspect-4/3 object-cover"
+              width="800"
+              height="600"
+              loading="lazy"
+            />
+            <figcaption class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-forest bg-white">
+              {photo.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Map & Location Details -->
+  <Locations />
+</BaseLayout>

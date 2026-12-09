@@ -1,0 +1,112 @@
+---
+const faqs = [
+  {
+    q: 'Do you offer beginner lessons, open classes, or bow rentals?',
+    a: 'No. Riverside Archers is a private, members-only archery club. We do not offer public walk-in shooting, instructional classes, or equipment rentals. You must own your own bow and basic gear before applying for membership. The best places to get lessons is at an archery shop, such as Willow Creek Archery or Riverside Archery.',
+  },
+  {
+    q: 'How do I become a member of Riverside Archers?',
+    a: 'Prospective members attend a monthly club meeting for orientation, submit a membership application, and complete a brief range safety walkthrough. Check the Upcoming Events section for the next monthly meeting date.',
+  },
+  {
+    q: 'How is this range different from a standard Olympic or indoor range?',
+    a: 'We are a hunting-focused outdoor walking range. Instead of standing on a flat concrete line shooting fixed paper distances, you hike natural foothill trails shooting 3D animal targets and field stations with uphill, downhill, and brush angles.',
+  },
+  {
+    q: 'What types of bows are allowed on the range?',
+    a: 'Compound bows, recurves, and longbows are welcome. Field points are required on all standard 3D and field targets; broadheads are strictly limited to designated broadhead-safe sand/foam pits. Crossbows are not permitted unless explicitly authorized for adaptive exemptions.',
+  },
+  {
+    q: 'Can non-members shoot at your 3D tournaments?',
+    a: 'Yes. While daily range access is strictly members-only, our scheduled public 3D shoots and annual tournaments welcome outside archers who register in advance. It is the best way to walk the course and meet club members before joining.',
+  },
+  {
+    q: 'Are you an archery club or an archery shop?',
+    a: 'We are the Riverside Archers club that is located in Corona, CA near Lake Mathews. We are NOT the Riverside Archery Pro Shop located in Riverside, CA.',
+  },
+  {
+    q: 'Is the archery range open to the public?',
+    a: 'No, the archery range is NOT open to the public except for days that we are hosting 3D tournaments. Only members have access to the range on non-tournament dates.',
+  },
+  {
+    q: 'Do you have archery equipment for use or rent?',
+    a: 'No, we do not provide any archery equipment. Members must have their own archery equipment to use the range.',
+  },
+  {
+    q: 'Are your shoots open to everyone?',
+    a: 'Yes, our shoots are open to everyone. Please note that all shooters, regardless of whether you are a member or not, must pay tournament fees.',
+  },
+  {
+    q: 'What are the benefits of being a member?',
+    a: 'On top of being able to enjoy our great company, the primary benefit is full access to our archery range. You will be able to visit and practice on your own schedule.',
+  },
+  {
+    q: 'Can I check out the archery range prior to joining?',
+    a: 'The only scheduled dates to check out the range are during one of our work parties or during one of our tournaments. If those dates do not work for you, please contact us to see when someone can let you onto the range (although availability may be limited).',
+  },
+  {
+    q: 'How do I become a member?',
+    a: 'See the Annual Membership section of the Club Info page.',
+  },
+  {
+    q: 'When does my membership expire?',
+    a: 'Our memberships are ANNUAL and based on the calendar year. Your membership must be renewed every year. If you do not renew your membership, you will not receive the new gate combination to access the range.',
+  },
+  {
+    q: 'Can I use a rangefinder at an unmarked shoot?',
+    a: 'Please check with the officers when you are signing in to a tournament. Generally speaking, if you are a new shooter and would like to use a rangefinder, you can as long as you and everyone in your group does not shoot for an award (i.e., no one from your group may place in any class). If you do so, please talk quietly amongst yourselves so other groups cannot hear the yardage. There may be some shoots where rangefinders are absolutely not allowed.',
+  },
+  {
+    q: 'Are crossbows allowed at the range or during tournaments?',
+    a: 'No, crossbows are not allowed at our archery range.',
+  },  
+];
+---
+
+<section id="faq" class="py-20 bg-stone border-t border-charcoal/10">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <p class="text-sm font-bold uppercase tracking-widest text-ochre-dark">Straight Answers</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-charcoal">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div x-data="{ active: 0 }" class="space-y-3">
+      {faqs.map((item, idx) => (
+        <div class="bg-white rounded-xl border border-charcoal/10 shadow-sm overflow-hidden">
+          <button
+            type="button"
+            @click={`active = active === ${idx} ? null : ${idx}`}
+            :aria-expanded={`(active === ${idx}).toString()`}
+            aria-controls={`faq-panel-${idx}`}
+            class="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-charcoal hover:bg-offwhite transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-forest"
+          >
+            <span class="text-base sm:text-lg">{item.q}</span>
+            <svg
+              class="w-5 h-5 text-forest shrink-0 transition-transform duration-200"
+              :class={`active === ${idx} ? 'rotate-180' : ''`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id={`faq-panel-${idx}`}
+            x-show={`active === ${idx}`}
+            x-cloak
+            x-transition
+            class="px-6 pb-5 text-charcoal/80 leading-relaxed border-t border-charcoal/5 pt-4"
+          >
+            {item.a}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
